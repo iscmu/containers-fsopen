@@ -1,0 +1,9 @@
+db.todos.find({})
+db.todos.insertOne({text : "CLI insertion", done:true})
+db.todos.find({})
+show collections
+use the_database
+> use the_database;
+> use the_database
+show dbs
+db.createUser({ user: "root", pwd: "example", roles: [{ role: 'root', db: "admin" }] })

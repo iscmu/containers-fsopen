@@ -1,0 +1,27 @@
+ (base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % curl -X POST http://localhost:3000/todos \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Learn Redis","done":true}'
+{"text":"Learn Redis","done":false,"_id":"6b312ac348c0384dd73e2d07","__v":0}%                                                      
+(base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % curl -X POST http://localhost:3000/todos \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Learn Redis","done":true}'
+{"text":"Learn Redis","done":false,"_id":"6b312ac848c0384dd73e2d09","__v":0}%                                                      
+(base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % curl -X POST http://localhost:3000/todos \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Learn Redis","done":true}'
+{"text":"Learn Redis","done":false,"_id":"6b312ac848c0384dd73e2d0b","__v":0}%                                                      
+(base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % clear
+(base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % docker container ls
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                           NAMES
+f77e82b10197   mongo     "docker-entrypoint.s…"   58 minutes ago   Up 58 minutes   0.0.0.0:3456->27017/tcp, [::]:3456->27017/tcp   todo-backend-mongo-1
+154ad48af778   redis     "docker-entrypoint.s…"   58 minutes ago   Up 58 minutes   0.0.0.0:3457->6379/tcp, [::]:3457->6379/tcp     todo-backend-redis-1
+(base) iskandersergazin@Iskanders-MacBook-Pro-4 FullStackOpenCourse % docker exec -it todo-backend-redis-1 bash
+root@154ad48af778:/data# redis-cli
+127.0.0.1:6379> KEYS *
+1) "added_todos"
+127.0.0.1:6379> GET added_todos
+"3"
+127.0.0.1:6379> SET added_todos 9001
+OK
+127.0.0.1:6379> DEL added_todos
+(integer) 1
